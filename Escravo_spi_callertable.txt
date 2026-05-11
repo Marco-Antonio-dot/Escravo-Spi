@@ -1,0 +1,6 @@
+main
+	SPI1_Init
+	nrf_write
+		SPI1_Write
+	SPI1_Read
+	SPI1_Write
