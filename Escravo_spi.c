@@ -16,8 +16,8 @@ void main()
   trisa=0x00;
   porta=0x00;
   
-  trisb=0x00;
-  portb=0x00;
+  trisb &= 0b00001111;
+  portb &= 0b00001111;
   
   spi1_init();
   
@@ -45,14 +45,14 @@ void main()
        SPI1_Write(0x61);
        receiver= spi1_read(0);
        NRF_CSN=0x01;
-
-       if(receiver==0x01)
-       rb7_bit=0x01;
-       else
-       rb7_bit=0x00;
-
-       nrf_write(0x07, 0x40);
        
+       rb4_bit= (receiver & 0x01);
+       rb5_bit= (receiver & 0x02) >> 1;
+       rb6_bit= (receiver & 0x04) >> 2;
+       rb7_bit= (receiver & 0x08) >> 3;
+
+       //Limpeza
+       nrf_write(0x07, 0x40);
        NRF_CSN=0x00;
        spi1_write(0xe2);
        NRF_CSN=0x01;
